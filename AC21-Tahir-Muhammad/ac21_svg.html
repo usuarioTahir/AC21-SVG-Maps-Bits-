@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gràfics Vectorials</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: #34495e;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .svg-gallery {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .svg-item {
+            text-align: center;
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .svg-item:hover {
+            transform: scale(1.05);
+        }
+
+        .svg-item h3 {
+            margin-top: 20px;
+            color: #555;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .comparison-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #3498db;
+        }
+
+        .comparison-card.bitmap {
+            border-left-color: #e74c3c;
+        }
+
+        .comparison-card h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .comparison-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .comparison-card li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .comparison-card li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .comparison-card.bitmap li::before {
+            content: "•";
+            color: #e74c3c;
+        }
+
+        .bitmap-section {
+            margin-top: 30px;
+        }
+
+        .bitmap-gallery {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .bitmap-item {
+            text-align: center;
+        }
+
+        .bitmap-item img {
+            max-width: 250px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .note {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .note strong {
+            color: #856404;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #7f8c8d;
+        }
+
+        .zoom-demo {
+            margin-top: 40px;
+            padding: 30px;
+            background: #ecf0f1;
+            border-radius: 10px;
+        }
+
+        .zoom-demo p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .zoom-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .zoom-example {
+            text-align: center;
+        }
+
+        .zoom-example span {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1> Gràfics Vectorials</h1>
+        </header>
+
+        <section>
+            <h2>1. Imatges Vectorials (SVG)</h2>
+            <p style="margin-bottom: 30px; color: #666;">
+                Les següents imatges estan codificades directament amb SVG. 
+                Pots fer zoom al navegador i veurás que no perden cualitat.
+            </p>
+
+            <div class="svg-gallery">
+                <div class="svg-item">
+                    <svg width="200" height="220" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0" y="0" width="200" height="220" fill="#ffffff"/>
+                        
+                        <polygon points="100,10 20,90 180,90" fill="#d35400"/>
+                        
+                        <rect x="130" y="30" width="25" height="40" fill="#7f8c8d"/>
+                        
+                        <ellipse cx="142" cy="20" rx="12" ry="8" fill="#bdc3c7"/>
+                        <ellipse cx="150" cy="12" rx="8" ry="5" fill="#ecf0f1"/>
+                        
+                        <rect x="35" y="90" width="130" height="120" fill="#f5b7a3"/>
+                        
+                        <rect x="50" y="110" width="40" height="40" fill="#85c1e9"/>
+                        <line x1="70" y1="110" x2="70" y2="150" stroke="#fff" stroke-width="3"/>
+                        <line x1="50" y1="130" x2="90" y2="130" stroke="#fff" stroke-width="3"/>
+                        
+                        <rect x="105" y="140" width="45" height="70" fill="#e67e22"/>
+                        <circle cx="140" cy="180" r="4" fill="#f39c12"/>
+                    </svg>
+                    <h3>Casa</h3>
+                </div>
+
+                <div class="svg-item">
+                    <svg width="220" height="150" viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0" y="0" width="220" height="150" fill="#ffffff"/>
+                        
+                        <rect x="20" y="70" width="180" height="50" rx="5" fill="#c0392b"/>
+                        
+                        <rect x="50" y="35" width="100" height="40" rx="3" fill="#c0392b"/>
+                        
+                        <rect x="55" y="40" width="40" height="30" rx="2" fill="#d4e6f1"/>
+                        <rect x="105" y="40" width="40" height="30" rx="2" fill="#d4e6f1"/>
+                        
+                        <rect x="97" y="40" width="6" height="30" fill="#c0392b"/>
+                        
+                        <rect x="180" y="80" width="15" height="12" rx="2" fill="#f7dc6f"/>
+                        
+                        <rect x="25" y="80" width="10" height="12" rx="2" fill="#e74c3c"/>
+                        
+                        <rect x="185" y="95" width="15" height="20" fill="#7f8c8d"/>
+                        
+                        <rect x="20" y="95" width="10" height="20" fill="#7f8c8d"/>
+                        
+                        <rect x="180" y="93" width="12" height="15" fill="#2c3e50"/>
+                        <line x1="183" y1="93" x2="183" y2="108" stroke="#7f8c8d" stroke-width="1"/>
+                        <line x1="186" y1="93" x2="186" y2="108" stroke="#7f8c8d" stroke-width="1"/>
+                        <line x1="189" y1="93" x2="189" y2="108" stroke="#7f8c8d" stroke-width="1"/>
+                        
+                        <circle cx="160" cy="120" r="22" fill="#2c3e50"/>
+                        <circle cx="160" cy="120" r="12" fill="#7f8c8d"/>
+                        <circle cx="160" cy="120" r="5" fill="#2c3e50"/>
+                        
+                        <circle cx="60" cy="120" r="22" fill="#2c3e50"/>
+                        <circle cx="60" cy="120" r="12" fill="#7f8c8d"/>
+                        <circle cx="60" cy="120" r="5" fill="#2c3e50"/>
+                        
+                        <line x1="100" y1="75" x2="100" y2="115" stroke="#a93226" stroke-width="2"/>
+                        <circle cx="90" cy="95" r="3" fill="#7f8c8d"/>
+                        <circle cx="110" cy="95" r="3" fill="#7f8c8d"/>
+                    </svg>
+                    <h3>Cotxe</h3>
+                </div>
+
+                <div class="svg-item">
+                    <svg width="150" height="250" viewBox="0 0 150 250" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0" y="0" width="150" height="250" fill="#ffffff"/>
+                        
+                        <line x1="75" y1="5" x2="75" y2="30" stroke="#7f8c8d" stroke-width="4"/>
+                        <circle cx="75" cy="5" r="5" fill="#e67e22"/>
+                        
+                        <rect x="40" y="30" width="70" height="55" rx="5" fill="#bdc3c7"/>
+                        
+                        <circle cx="60" cy="50" r="10" fill="#2ecc71"/>
+                        <circle cx="60" cy="50" r="5" fill="#27ae60"/>
+                        <circle cx="90" cy="50" r="10" fill="#2ecc71"/>
+                        <circle cx="90" cy="50" r="5" fill="#27ae60"/>
+                        
+                        <rect x="55" y="70" width="40" height="8" rx="2" fill="#7f8c8d"/>
+                        <line x1="62" y1="70" x2="62" y2="78" stroke="#95a5a6" stroke-width="2"/>
+                        <line x1="75" y1="70" x2="75" y2="78" stroke="#95a5a6" stroke-width="2"/>
+                        <line x1="88" y1="70" x2="88" y2="78" stroke="#95a5a6" stroke-width="2"/>
+                        
+                        <rect x="65" y="85" width="20" height="15" fill="#95a5a6"/>
+                        
+                        <rect x="30" y="100" width="90" height="90" rx="5" fill="#bdc3c7"/>
+                        
+                        <rect x="45" y="115" width="60" height="60" rx="3" fill="#ecf0f1"/>
+                        
+                        <circle cx="60" cy="135" r="8" fill="#e74c3c"/>
+                        <circle cx="90" cy="135" r="8" fill="#f39c12"/>
+                        <circle cx="60" cy="160" r="8" fill="#2ecc71"/>
+                        <circle cx="90" cy="160" r="8" fill="#3498db"/>
+                        
+                        <rect x="5" y="105" width="20" height="60" rx="5" fill="#95a5a6"/>
+                        <rect x="125" y="105" width="20" height="60" rx="5" fill="#95a5a6"/>
+                        
+                        <circle cx="15" cy="175" r="12" fill="#7f8c8d"/>
+                        <circle cx="135" cy="175" r="12" fill="#7f8c8d"/>
+                        
+                        <rect x="45" y="190" width="20" height="40" fill="#95a5a6"/>
+                        <rect x="85" y="190" width="20" height="40" fill="#95a5a6"/>
+                        
+                        <rect x="40" y="230" width="30" height="15" rx="3" fill="#7f8c8d"/>
+                        <rect x="80" y="230" width="30" height="15" rx="3" fill="#7f8c8d"/>
+                    </svg>
+                    <h3>Robot</h3>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>2. Imatges de Mapa de Bits (Bitmap)</h2>
+            <p style="margin-bottom: 20px; color: #666;">
+                Les següents imatges són captures de pantalla dels SVG anteriors, guardades com a PNG. Podeu probar de fer zoom als dos tipus d'imatges per comparar.
+            </p>
+
+            <div class="bitmap-gallery">
+                <div class="bitmap-item">
+                    <img src="casa.png" alt="Casa en format PNG">
+                    <h3>Casa (PNG)</h3>
+                </div>
+                <div class="bitmap-item">
+                    <img src="cotxe.png" alt="Cotxe en format PNG">
+                    <h3>Cotxe (PNG)</h3>
+                </div>
+                <div class="bitmap-item">
+                    <img src="robot.png" alt="Robot en format PNG">
+                    <h3>Robot (PNG)</h3>
+                </div>
+            </div>
+
+          
+        </section>
+
+        <section>
+            <h2>3. Diferències entre Imatges Vectorials i Mapa de Bits</h2>
+
+            <div class="comparison-grid">
+                <div class="comparison-card">
+                    <h4>🎯 Imatges Vectorials (SVG)</h4>
+                    <ul>
+                        <li>Es poden escalar infinitament sense perdre qualitat</li>
+                        <li>Basat en fórmules matemàtiques (punts, línies, corbes)</li>
+                        <li>Fitxers generalment més petits per a gràfics simples</li>
+                        <li>Es pot editar el codi directament (text/XML)</li>
+                        <li>Ideal per a logotips, icones i il·lustracions</li>
+                        <li>Suporta animacions i interactivitat amb CSS/JS</li>
+                        <li>Resolució independent del dispositiu</li>
+                    </ul>
+                </div>
+
+                <div class="comparison-card bitmap">
+                    <h4>🖼️ Imatges de Mapa de Bits (PNG, JPG)</h4>
+                    <ul>
+                        <li>Perden qualitat en ampliar-les (pixelació)</li>
+                        <li>Basat en una graella de píxels amb colors individuals</li>
+                        <li>Fitxers més grans a mesura que augmenta la resolució</li>
+                        <li>Requereix programes d'edició d'imatges</li>
+                        <li>Ideal per a fotografies i imatges complexes</li>
+                        <li>Qualitat fixa determinada per la resolució original</li>
+                        <li>Compatibilitat universal amb tots els programes</li>
+                    </ul>
+                </div>
+            </div>
+
+           
+        </section>
+
+        <footer>
+            <p>Tahir Muhammad - DAW 2025/2026</p>
+        </footer>
+    </div>
+</body>
+</html>
